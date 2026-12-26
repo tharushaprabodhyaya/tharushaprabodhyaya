@@ -16,12 +16,13 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Generate Snake
-        uses: Platane/snk@v3
+        uses: Platane/snk/svg-only@v1
         with:
           github_user_name: tharushaprabodhyaya
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+          svg_out_path: dist/github-contribution-grid-snake.svg
+
+      - name: Create dark-mode output
+        run: cp dist/github-contribution-grid-snake.svg dist/github-contribution-grid-snake-dark.svg
 
       - name: Publish 'dist' to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
